@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Clientes</title>
+    <link rel="stylesheet" href="../css/clientes.css">
+</head>
+<body data-page="clientes">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html">Resumen</a>
+                <a href="pedido.html">Pedidos</a>
+                <a href="producto.html">Productos</a>
+                <a href="ventas.html">Ventas</a>
+                <a class="active" href="clientes.html"> Clientes</a>
+                <a href="envios.html"> Envíos</a>
+                <a href="reportes.html"> Reportes</a>
+                <a href="configuracion.html">Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Directorio de Clientes</h1>
+                    <p>Seguimiento de compradores frecuentes, clientes VIP y proyectos de diseño.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary" id="openAddClientBtn">+ Nuevo Cliente</button>
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs de Clientes -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Clientes Activos</h3>
+                </div>
+                <h2>1,284</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+5.2% este mes</span>
+                    <span class="kpi-sub">Base registrada</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Clientes Nuevos (Mes)</h3>
+                </div>
+                <h2>86</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">64% vía tienda web</span>
+                    <span class="kpi-sub">36% showroom</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Tasa de Recompra</h3>
+                </div>
+                <h2>28.4%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+3.1% vs. trimestre ant.</span>
+                    <span class="kpi-sub">Fidelización</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Valor de Vida (LTV)</h3>
+                </div>
+                <h2>RD$ 54,800</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend info">VIP promedio: RD$ 125k+</span>
+                    <span class="kpi-sub">Gasto acumulado</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Cartera de clientes</h2>
+                    <p class="panel-subtitle">Filtra por segmento o busca por nombre, correo o ciudad.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="search-box" id="clientSearch" placeholder="Buscar cliente, correo o ciudad...">
+                <div class="filter-pills">
+                    <button class="pill-btn active" data-seg-filter="all">Todos</button>
+                    <button class="pill-btn" data-seg-filter="VIP">VIP</button>
+                    <button class="pill-btn" data-seg-filter="Recurrente">Recurrente</button>
+                    <button class="pill-btn" data-seg-filter="Nuevo">Nuevo</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Correo / Contacto</th>
+                            <th>Ciudad</th>
+                            <th>Pedidos</th>
+                            <th>Total Gastado</th>
+                            <th>Segmento</th>
+                            <th>Última Compra</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsBody">
+                        <tr data-seg="VIP">
+                            <td><span class="client-avatar">LM</span><strong>Laura Méndez</strong></td>
+                            <td>laura.mendez@correo.com</td>
+                            <td>Santiago</td>
+                            <td>6</td>
+                            <td><strong>RD$ 168,500</strong></td>
+                            <td><span class="badge success">VIP</span></td>
+                            <td>28 Nov 2026</td>
+                        </tr>
+                        <tr data-seg="VIP">
+                            <td><span class="client-avatar">CP</span><strong>Carlos Pérez</strong></td>
+                            <td>carlos.perez@correo.com</td>
+                            <td>Santo Domingo</td>
+                            <td>5</td>
+                            <td><strong>RD$ 149,200</strong></td>
+                            <td><span class="badge success">VIP</span></td>
+                            <td>28 Nov 2026</td>
+                        </tr>
+                        <tr data-seg="VIP">
+                            <td><span class="client-avatar">AR</span><strong>Ana Rodríguez</strong></td>
+                            <td>ana.rodriguez@correo.com</td>
+                            <td>Punta Cana</td>
+                            <td>4</td>
+                            <td><strong>RD$ 112,400</strong></td>
+                            <td><span class="badge success">VIP</span></td>
+                            <td>27 Nov 2026</td>
+                        </tr>
+                        <tr data-seg="Recurrente">
+                            <td><span class="client-avatar">SP</span><strong>Sofía Peña</strong></td>
+                            <td>sofia.pena@correo.com</td>
+                            <td>Santiago</td>
+                            <td>3</td>
+                            <td><strong>RD$ 81,000</strong></td>
+                            <td><span class="badge info">Recurrente</span></td>
+                            <td>26 Nov 2026</td>
+                        </tr>
+                        <tr data-seg="Recurrente">
+                            <td><span class="client-avatar">MA</span><strong>Marcos Almonte</strong></td>
+                            <td>m.almonte@correo.com</td>
+                            <td>La Vega</td>
+                            <td>2</td>
+                            <td><strong>RD$ 84,800</strong></td>
+                            <td><span class="badge info">Recurrente</span></td>
+                            <td>25 Nov 2026</td>
+                        </tr>
+                        <tr data-seg="Nuevo">
+                            <td><span class="client-avatar">VC</span><strong>Valentina Cruz</strong></td>
+                            <td>valentina.cruz@correo.com</td>
+                            <td>Santo Domingo</td>
+                            <td>1</td>
+                            <td><strong>RD$ 37,300</strong></td>
+                            <td><span class="badge neutral">Nuevo</span></td>
+                            <td>24 Nov 2026</td>
+                        </tr>
+                        <tr data-seg="Nuevo">
+                            <td><span class="client-avatar">RT</span><strong>Ramón Taveras</strong></td>
+                            <td>ramon.taveras@correo.com</td>
+                            <td>Puerto Plata</td>
+                            <td>1</td>
+                            <td><strong>RD$ 58,000</strong></td>
+                            <td><span class="badge neutral">Nuevo</span></td>
+                            <td>23 Nov 2026</td>
+                        </tr>
+                        <tr id="clientsEmpty" style="display:none">
+                            <td colspan="7" class="empty-row">No se encontraron clientes con ese criterio.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Modal Nuevo Cliente -->
+<div class="modal-backdrop" id="addClientModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Registrar Nuevo Cliente</h3>
+            <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="addClientForm">
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="newClientName">Nombre Completo</label>
+                    <input type="text" id="newClientName" placeholder="Ej: Gabriela Núñez" required>
+                </div>
+                <div class="form-group full">
+                    <label for="newClientEmail">Correo Electrónico</label>
+                    <input type="email" id="newClientEmail" placeholder="gabriela@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="newClientCity">Ciudad</label>
+                    <input type="text" id="newClientCity" placeholder="Santiago" required>
+                </div>
+                <div class="form-group">
+                    <label for="newClientSeg">Segmento</label>
+                    <select id="newClientSeg">
+                        <option value="Nuevo">Nuevo</option>
+                        <option value="Recurrente">Recurrente</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Cliente</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Resumen Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="resumen">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a class="active" href="dashboard.html"> Resumen</a>
+                <a href="pedido.html"> Pedidos</a>
+                <a href="producto.html"> Productos</a>
+                <a href="ventas.html"> Ventas</a>
+                <a href="clientes.html"> Clientes</a>
+                <a href="envios.html"> Envíos</a>
+                <a href="reportes.html">Reportes</a>
+                <a href="configuracion.html"> Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>¡Bienvenida de vuelta!</h1>
+                    <p>Resumen ejecutivo y estado operativo de tu tienda hoy.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a class="btn-secondary" style="text-decoration:none" href="reportes.html">Exportar reportes</a>
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs Ejecutivos -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Ventas del Mes</h3>
+                </div>
+                <h2>RD$ 485,250</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+12.8% vs. mes anterior</span>
+                    <span class="kpi-sub">Meta: 81%</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 81%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Pedidos Recibidos</h3>
+                </div>
+                <h2>248</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+8.4% este mes</span>
+                    <span class="kpi-sub">18 por despachar</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 86%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Clientes Activos</h3>
+                </div>
+                <h2>1,284</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+5.2% este mes</span>
+                    <span class="kpi-sub">Recompra: 28.4%</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 72%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Envíos en Camino</h3>
+                </div>
+                <h2>36</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend info">12 entregas para hoy</span>
+                    <span class="kpi-sub">OTD: 94.6%</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 94%"></span></div>
+            </div>
+        </section>
+
+        <!-- Gráfico de ventas y Cobertura de envíos -->
+        <section class="middle-section">
+            <div class="panel sales">
+                <div class="panel-header">
+                    <div>
+                        <h2>Resumen de ventas</h2>
+                        <p class="panel-subtitle">Comportamiento de ingresos semestrales (RD$)</p>
+                    </div>
+                    <div class="filter-pills">
+                        <button class="pill-btn active" data-period="s1">Ene–Jun</button>
+                        <button class="pill-btn" data-period="s2">Jul–Dic</button>
+                    </div>
+                </div>
+                <div class="chart" id="revenueChart"></div>
+                <div class="months" id="revenueMonths"></div>
+            </div>
+
+            <div class="panel shipping">
+                <div>
+                    <h2>Cobertura de envíos</h2>
+                    <p class="panel-subtitle">Logística nacional en República Dominicana</p>
+                </div>
+                <div class="shipping-content">
+                    <div class="map">RD</div>
+                    <div>
+                        <p>• Santiago y Cibao (24h)</p>
+                        <p>• Gran Santo Domingo (48h)</p>
+                        <p>• Este y Sur (72h)</p>
+                        <p>• Seguimiento en tiempo real</p>
+                    </div>
+                </div>
+                <a class="shipping-btn" href="envios.html">Ver zonas de cobertura →</a>
+            </div>
+        </section>
+
+        <!-- Productos top, Categorías y Pedidos recientes -->
+        <section class="bottom-section">
+            <div class="panel products">
+                <div class="panel-header">
+                    <div>
+                        <h2>Productos más vendidos</h2>
+                        <p class="panel-subtitle">Top rotación del mes</p>
+                    </div>
+                    <a class="panel-link" href="producto.html">Ver inventario →</a>
+                </div>
+
+                <div class="product">
+                    <div class="product-left">
+                        <img class="product-thumb" src="../ima/ppppp.jpg" alt="Sofá Milano Premium">
+                        <div>
+                            <h4>Sofá Milano Premium</h4>
+                            <p>RD$ 72,000</p>
+                        </div>
+                    </div>
+                    <span class="product-units">19 uds</span>
+                </div>
+
+                <div class="product">
+                    <div class="product-left">
+                        <img class="product-thumb" src="../ima/mesaa.jpg" alt="Comedor Verona">
+                        <div>
+                            <h4>Comedor Verona</h4>
+                            <p>RD$ 42,900</p>
+                        </div>
+                    </div>
+                    <span class="product-units">14 uds</span>
+                </div>
+
+                <div class="product">
+                    <div class="product-left">
+                        <img class="product-thumb" src="../ima/oli.jpg" alt="Butaca Olivia">
+                        <div>
+                            <h4>Butaca Olivia</h4>
+                            <p>RD$ 12,750</p>
+                        </div>
+                    </div>
+                    <span class="product-units">28 uds</span>
+                </div>
+            </div>
+
+            <div class="panel categories">
+                <div class="panel-header">
+                    <div>
+                        <h2>Ventas por categoría</h2>
+                        <p class="panel-subtitle">Distribución porcentual</p>
+                    </div>
+                    <a class="panel-link" href="ventas.html">Detalle →</a>
+                </div>
+                <div class="donut-wrap">
+                    <div class="donut"></div>
+                    <div class="legend-list">
+                        <div class="legend-item">
+                            <span class="legend-label"><i class="legend-dot" style="background:#07531f"></i> Sala</span>
+                            <strong>40%</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-label"><i class="legend-dot" style="background:#249a38"></i> Comedor</span>
+                            <strong>30%</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-label"><i class="legend-dot" style="background:#8fc75b"></i> Dormitorio</span>
+                            <strong>20%</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-label"><i class="legend-dot" style="background:#e9dcae"></i> Decoración</span>
+                            <strong>10%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel orders">
+                <div class="panel-header">
+                    <div>
+                        <h2>Pedidos recientes</h2>
+                        <p class="panel-subtitle">Últimas órdenes registradas</p>
+                    </div>
+                    <a class="panel-link" href="pedido.html">Ver todos →</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#2048</strong></td>
+                                <td>Laura Méndez</td>
+                                <td>RD$ 28,500</td>
+                                <td><span class="badge info">En ruta</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#2047</strong></td>
+                                <td>Carlos Pérez</td>
+                                <td>RD$ 42,900</td>
+                                <td><span class="badge warning">Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#2046</strong></td>
+                                <td>Ana Rodríguez</td>
+                                <td>RD$ 12,750</td>
+                                <td><span class="badge success">Entregado</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#2045</strong></td>
+                                <td>Sofía Peña</td>
+                                <td>RD$ 81,000</td>
+                                <td><span class="badge success">Entregado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

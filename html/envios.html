@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Envíos y Logística</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="envios">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html"> Resumen</a>
+                <a href="pedido.html"> Pedidos</a>
+                <a href="producto.html"> Productos</a>
+                <a href="ventas.html">Ventas</a>
+                <a href="clientes.html"> Clientes</a>
+                <a class="active" href="envios.html"> Envíos</a>
+                <a href="reportes.html">Reportes</a>
+                <a href="configuracion.html"> Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Envíos y Cobertura Nacional</h1>
+                    <p>Control de despachos, tiempos de entrega y zonas activas en República Dominicana.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs Logísticos -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Envíos Activos</h3>
+                </div>
+                <h2 id="kpiShipActive">4</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend info">36 en ruta nacional</span>
+                    <span class="kpi-sub">12 para hoy</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Entregas a Tiempo (OTD)</h3>
+                </div>
+                <h2 id="kpiShipOtd">86%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">94.6% promedio mensual</span>
+                    <span class="kpi-sub">Meta: ≥ 92%</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Tiempo Promedio</h3>
+                </div>
+                <h2>2.4 días</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">Santiago: 24h</span>
+                    <span class="kpi-sub">Interior: 48–72h</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Incidencias / Reprogramados</h3>
+                </div>
+                <h2 id="kpiShipIssues">1</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend warn">Requiere recontacto</span>
+                    <span class="kpi-sub">1.4% del mes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zonas de Cobertura -->
+        <section class="panel" style="margin-bottom:22px">
+            <div class="panel-header">
+                <div>
+                    <h2>Zonas de cobertura y tarifas</h2>
+                    <p class="panel-subtitle">Envío gratuito en compras superiores a RD$ 35,000 dentro de la zona norte y metropolitana.</p>
+                </div>
+            </div>
+
+            <div class="cards-grid-3">
+                <div class="zone-card">
+                    <div>
+                        <span class="badge success">Activa · Express</span>
+                        <h4 style="margin-top:8px">Santiago y Cibao Central</h4>
+                        <p>Santiago, La Vega, Moca, San Francisco de Macorís y Puerto Plata.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>Entrega: 24h</span>
+                        <span>Tarifa base: RD$ 950</span>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <div>
+                        <span class="badge success">Activa · Estándar</span>
+                        <h4 style="margin-top:8px">Gran Santo Domingo</h4>
+                        <p>Distrito Nacional, Santo Domingo Este, Norte y Oeste.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>Entrega: 48h</span>
+                        <span>Tarifa base: RD$ 1,500</span>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <div>
+                        <span class="badge info">Activa · Programada</span>
+                        <h4 style="margin-top:8px">Región Este y Sur</h4>
+                        <p>Punta Cana, Bávaro, La Romana, San Cristóbal y Baní.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>Entrega: 48–72h</span>
+                        <span>Tarifa base: RD$ 2,200</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Seguimiento de Despachos -->
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Seguimiento de despachos</h2>
+                    <p class="panel-subtitle">Actualiza el estado de cada envío en tiempo real.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="search-box" id="shipSearch" placeholder="Buscar por guía, #pedido, cliente o ciudad...">
+                <div class="filter-pills">
+                    <button class="pill-btn active" data-ship-filter="all">Todos</button>
+                    <button class="pill-btn" data-ship-filter="Despachado">Despachado</button>
+                    <button class="pill-btn" data-ship-filter="En ruta">En ruta</button>
+                    <button class="pill-btn" data-ship-filter="Entregado">Entregado</button>
+                    <button class="pill-btn" data-ship-filter="Reprogramado">Reprogramado</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Guía</th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Destino</th>
+                            <th>Unidad / Transportista</th>
+                            <th>Entrega Est.</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shipBody">
+                        <tr data-guide="ENV-9041" data-ship-status="En ruta">
+                            <td><strong>ENV-9041</strong></td>
+                            <td>#2048</td>
+                            <td>Laura Méndez</td>
+                            <td>Santiago (Los Jardines)</td>
+                            <td>Camión MH-02 · J. Díaz</td>
+                            <td>Hoy, 3:00 PM</td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Despachado</option>
+                                    <option selected>En ruta</option>
+                                    <option>Entregado</option>
+                                    <option>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr data-guide="ENV-9040" data-ship-status="Despachado">
+                            <td><strong>ENV-9040</strong></td>
+                            <td>#2047</td>
+                            <td>Carlos Pérez</td>
+                            <td>Santo Domingo (Piantini)</td>
+                            <td>Flota Nacional · M. Reyes</td>
+                            <td>29 Nov 2026</td>
+                            <td>
+                                <select class="status-select">
+                                    <option selected>Despachado</option>
+                                    <option>En ruta</option>
+                                    <option>Entregado</option>
+                                    <option>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr data-guide="ENV-9039" data-ship-status="En ruta">
+                            <td><strong>ENV-9039</strong></td>
+                            <td>#2043</td>
+                            <td>Valentina Cruz</td>
+                            <td>Santo Domingo (Naco)</td>
+                            <td>Flota Nacional · M. Reyes</td>
+                            <td>Hoy, 5:30 PM</td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Despachado</option>
+                                    <option selected>En ruta</option>
+                                    <option>Entregado</option>
+                                    <option>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr data-guide="ENV-9038" data-ship-status="Reprogramado">
+                            <td><strong>ENV-9038</strong></td>
+                            <td>#2042</td>
+                            <td>Ramón Taveras</td>
+                            <td>Puerto Plata (Costambar)</td>
+                            <td>Camión MH-01 · L. Gómez</td>
+                            <td>30 Nov 2026</td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Despachado</option>
+                                    <option>En ruta</option>
+                                    <option>Entregado</option>
+                                    <option selected>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr data-guide="ENV-9037" data-ship-status="Despachado">
+                            <td><strong>ENV-9037</strong></td>
+                            <td>#2044</td>
+                            <td>Marcos Almonte</td>
+                            <td>La Vega (Centro)</td>
+                            <td>Camión MH-02 · J. Díaz</td>
+                            <td>29 Nov 2026</td>
+                            <td>
+                                <select class="status-select">
+                                    <option selected>Despachado</option>
+                                    <option>En ruta</option>
+                                    <option>Entregado</option>
+                                    <option>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr data-guide="ENV-9036" data-ship-status="Entregado">
+                            <td><strong>ENV-9036</strong></td>
+                            <td>#2046</td>
+                            <td>Ana Rodríguez</td>
+                            <td>Punta Cana (Bávaro)</td>
+                            <td>Courier Este Express</td>
+                            <td>Entregado 27 Nov</td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Despachado</option>
+                                    <option>En ruta</option>
+                                    <option selected>Entregado</option>
+                                    <option>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr data-guide="ENV-9035" data-ship-status="Entregado">
+                            <td><strong>ENV-9035</strong></td>
+                            <td>#2045</td>
+                            <td>Sofía Peña</td>
+                            <td>Santiago (Cerros de Gurabo)</td>
+                            <td>Camión MH-01 · L. Gómez</td>
+                            <td>Entregado 26 Nov</td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Despachado</option>
+                                    <option>En ruta</option>
+                                    <option selected>Entregado</option>
+                                    <option>Reprogramado</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr id="shipEmpty" style="display:none">
+                            <td colspan="7" class="empty-row">No se encontraron envíos con los filtros aplicados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

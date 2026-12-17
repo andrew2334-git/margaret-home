@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Productos e Inventario</title>
+    <link rel="stylesheet" href="../css/producto.css">
+</head>
+<body data-page="productos">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html"> Resumen</a>
+                <a href="pedido.html"> Pedidos</a>
+                <a class="active" href="producto.html"> Productos</a>
+                <a href="ventas.html"> Ventas</a>
+                <a href="clientes.html"> Clientes</a>
+                <a href="envios.html"> Envíos</a>
+                <a href="reportes.html"> Reportes</a>
+                <a href="configuracion.html"> Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Catálogo e Inventario</h1>
+                    <p>Control de existencias, precios y alertas de reposición.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary" id="openAddProductBtn">+ Nuevo Producto</button>
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs de Inventario -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Productos Activos (SKUs)</h3>
+                </div>
+                <h2 id="kpiProdCount">10</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">5 categorías activas</span>
+                    <span class="kpi-sub">Catálogo vigente</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Valor del Inventario</h3>
+                </div>
+                <h2 id="kpiProdValue">RD$ 4,447,600</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">Capital en almacén</span>
+                    <span class="kpi-sub">Precio de venta</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Unidades Disponibles</h3>
+                </div>
+                <h2 id="kpiProdUnits">112 uds</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">Stock físico total</span>
+                    <span class="kpi-sub">Listo para despacho</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Alertas de Stock Bajo</h3>
+                </div>
+                <h2 id="kpiProdLow">3</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend danger">≤ 5 unidades o agotado</span>
+                    <span class="kpi-sub">Reponer pronto</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Productos actuales en catálogo</h2>
+                    <p class="panel-subtitle">Busca por nombre o SKU, filtra por categoría y monitorea niveles mínimos.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="search-box" id="productSearch" placeholder="Buscar producto o SKU...">
+                <div class="filter-pills">
+                    <button class="pill-btn active" data-cat-filter="all">Todas</button>
+                    <button class="pill-btn" data-cat-filter="Sala">Sala</button>
+                    <button class="pill-btn" data-cat-filter="Comedor">Comedor</button>
+                    <button class="pill-btn" data-cat-filter="Exterior">Exterior</button>
+                    <button class="pill-btn" data-cat-filter="Dormitorio">Dormitorio</button>
+                    <button class="pill-btn" data-cat-filter="Decoración">Decoración</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody">
+                        <tr data-cat="Sala" data-price="72000" data-stock="14">
+                            <td><span class="sku-tag">MH-001</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/ppppp.jpg" alt="Sofá Milano Premium"><strong>Sofá Milano Premium</strong></div></td>
+                            <td>Sala</td>
+                            <td>RD$ 72,000</td>
+                            <td>14 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Sala" data-price="28500" data-stock="20">
+                            <td><span class="sku-tag">MH-002</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/images.jpg" alt="Sofá Nórdico"><strong>Sofá Nórdico</strong></div></td>
+                            <td>Sala</td>
+                            <td>RD$ 28,500</td>
+                            <td>20 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Comedor" data-price="42900" data-stock="33">
+                            <td><span class="sku-tag">MH-003</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/mesaa.jpg" alt="Comedor Verona"><strong>Comedor Verona</strong></div></td>
+                            <td>Comedor</td>
+                            <td>RD$ 42,900</td>
+                            <td>33 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Comedor" data-price="58000" data-stock="9">
+                            <td><span class="sku-tag">MH-004</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/papa.jpg" alt="Mesa Oslo Extensible"><strong>Mesa Oslo Extensible</strong></div></td>
+                            <td>Comedor</td>
+                            <td>RD$ 58,000</td>
+                            <td>9 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Sala" data-price="12750" data-stock="12">
+                            <td><span class="sku-tag">MH-005</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/oli.jpg" alt="Butaca Olivia"><strong>Butaca Olivia</strong></div></td>
+                            <td>Sala</td>
+                            <td>RD$ 12,750</td>
+                            <td>12 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Exterior" data-price="34500" data-stock="8">
+                            <td><span class="sku-tag">MH-006</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/mesedora.jpg" alt="Juego de Mecedoras Caribe"><strong>Juego de Mecedoras Caribe</strong></div></td>
+                            <td>Exterior</td>
+                            <td>RD$ 34,500</td>
+                            <td>8 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Dormitorio" data-price="81000" data-stock="4">
+                            <td><span class="sku-tag">MH-007</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/cama.jpg" alt="Cama Venecia King"><strong>Cama Venecia King</strong></div></td>
+                            <td>Dormitorio</td>
+                            <td>RD$ 81,000</td>
+                            <td>4 uds</td>
+                            <td><span class="badge warning">Stock bajo</span></td>
+                        </tr>
+                        <tr data-cat="Sala" data-price="24500" data-stock="17">
+                            <td><span class="sku-tag">MH-008</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/espejo.jpg" alt="Espejo Art Deco"><strong>Espejo Art Deco</strong></div></td>
+                            <td>Sala</td>
+                            <td>RD$ 24,500</td>
+                            <td>17 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Decoración" data-price="12800" data-stock="3">
+                            <td><span class="sku-tag">MH-009</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/jaron.jpg" alt="Set Jarrones Nórdicos"><strong>Set Jarrones Nórdicos</strong></div></td>
+                            <td>Decoración</td>
+                            <td>RD$ 12,800</td>
+                            <td>3 uds</td>
+                            <td><span class="badge warning">Stock bajo</span></td>
+                        </tr>
+                        <tr data-cat="Comedor" data-price="18200" data-stock="0">
+                            <td><span class="sku-tag">MH-010</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/lampara%20arco.jpg" alt="Lámpara Colgante Arco"><strong>Lámpara Colgante Arco</strong></div></td>
+                            <td>Comedor</td>
+                            <td>RD$ 18,200</td>
+                            <td>0 uds</td>
+                            <td><span class="badge danger">Agotado</span></td>
+                        </tr>
+                        <tr data-cat="Dormitorio" data-price="14500" data-stock="11">
+                            <td><span class="sku-tag">MH-011</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/mesita.jpg" alt="Mesita de Noche Ébano"><strong>Mesita de Noche Ébano</strong></div></td>
+                            <td>Dormitorio</td>
+                            <td>RD$ 14,500</td>
+                            <td>11 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr data-cat="Comedor" data-price="9800" data-stock="24">
+                            <td><span class="sku-tag">MH-012</span></td>
+                            <td><div class="prod-cell"><img class="prod-thumb" src="../ima/silla.jpg" alt="Silla Tapizada Brisa"><strong>Silla Tapizada Brisa</strong></div></td>
+                            <td>Comedor</td>
+                            <td>RD$ 9,800</td>
+                            <td>24 uds</td>
+                            <td><span class="badge success">Disponible</span></td>
+                        </tr>
+                        <tr id="productsEmpty" style="display:none">
+                            <td colspan="6" class="empty-row">No hay productos que coincidan con tu búsqueda.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Modal Nuevo Producto -->
+<div class="modal-backdrop" id="addProductModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Agregar Nuevo Producto</h3>
+            <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="addProductForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="newProdSku">SKU</label>
+                    <input type="text" id="newProdSku" placeholder="Ej: MH-011" required>
+                </div>
+                <div class="form-group">
+                    <label for="newProdCat">Categoría</label>
+                    <select id="newProdCat">
+                        <option value="Sala">Sala</option>
+                        <option value="Comedor">Comedor</option>
+                        <option value="Exterior">Exterior</option>
+                        <option value="Dormitorio">Dormitorio</option>
+                        <option value="Decoración">Decoración</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label for="newProdName">Nombre del Producto</label>
+                    <input type="text" id="newProdName" placeholder="Ej: Mesa de Centro Mármol" required>
+                </div>
+                <div class="form-group">
+                    <label for="newProdPrice">Precio (RD$)</label>
+                    <input type="number" id="newProdPrice" min="100" placeholder="18500" required>
+                </div>
+                <div class="form-group">
+                    <label for="newProdStock">Stock Inicial</label>
+                    <input type="number" id="newProdStock" min="0" placeholder="10" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Producto</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

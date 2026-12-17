@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Ventas</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="ventas">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html"> Resumen</a>
+                <a href="pedido.html">Pedidos</a>
+                <a href="producto.html"> Productos</a>
+                <a class="active" href="ventas.html"> Ventas</a>
+                <a href="clientes.html"> Clientes</a>
+                <a href="envios.html"> Envíos</a>
+                <a href="reportes.html">Reportes</a>
+                <a href="configuracion.html">Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Análisis de Ventas</h1>
+                    <p>Ingresos brutos, rentabilidad, recaudación de ITBIS y canales de cobro.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a class="btn-secondary" style="text-decoration:none" href="reportes.html">Descargar CSV</a>
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs Financieros y Comerciales -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Ingresos Brutos (Mes)</h3>
+                    
+                </div>
+                <h2>RD$ 485,250</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+12.8% vs. mes anterior</span>
+                    <span class="kpi-sub">Meta: RD$ 600k</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 81%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Margen Neto Estimado</h3>
+                </div>
+                <h2>34.2%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">RD$ 165,955 utilidad</span>
+                    <span class="kpi-sub">Objetivo: 32%</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 85%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Tasa de Conversión</h3>
+                </div>
+                <h2>3.8%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+0.6 pts vs. mes anterior</span>
+                    <span class="kpi-sub">Tienda + WhatsApp</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 76%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>ITBIS Recaudado (18%)</h3>
+                </div>
+                <h2>RD$ 74,021</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend info">Período fiscal actual</span>
+                    <span class="kpi-sub">Base: RD$ 411,229</span>
+                </div>
+                <div class="kpi-progress"><span style="width: 100%"></span></div>
+            </div>
+        </section>
+
+        <!-- Gráfico de Ingresos y Desglose por Método de Pago -->
+        <section class="grid-2-1">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Evolución de ingresos</h2>
+                        <p class="panel-subtitle">Comparativo mensual en pesos dominicanos (RD$)</p>
+                    </div>
+                    <div class="filter-pills">
+                        <button class="pill-btn active" data-period="s1">1er Semestre</button>
+                        <button class="pill-btn" data-period="s2">2do Semestre</button>
+                    </div>
+                </div>
+                <div class="chart" id="revenueChart"></div>
+                <div class="months" id="revenueMonths"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Ventas por método de pago</h2>
+                        <p class="panel-subtitle">Distribución de ingresos del mes</p>
+                    </div>
+                </div>
+                <div class="progress-list">
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Tarjeta (Crédito / Débito)</span>
+                            <strong>48% · RD$ 232,920</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:48%"></div></div>
+                    </div>
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Transferencia Bancaria</span>
+                            <strong>31% · RD$ 150,427</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:31%;background:#249a38"></div></div>
+                    </div>
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Financiamiento en Cuotas</span>
+                            <strong>14% · RD$ 67,935</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:14%;background:#8fc75b"></div></div>
+                    </div>
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Efectivo / Contra entrega</span>
+                            <strong>7% · RD$ 33,968</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:7%;background:#c2b086"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Transacciones Recientes -->
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Registro de facturas y transacciones</h2>
+                    <p class="panel-subtitle">Desglose de subtotal, ITBIS (18%) y canal de venta</p>
+                </div>
+                <select class="status-select" id="paymentFilter" aria-label="Filtrar por método de pago">
+                    <option value="all">Todos los métodos</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Financiamiento">Financiamiento</option>
+                    <option value="Efectivo">Efectivo</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Factura</th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Canal</th>
+                            <th>Método de Pago</th>
+                            <th>Subtotal</th>
+                            <th>ITBIS (18%)</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesBody">
+                        <tr data-method="Tarjeta">
+                            <td><strong>FAC-1094</strong></td>
+                            <td>#2048</td>
+                            <td>Laura Méndez</td>
+                            <td>Tienda Web</td>
+                            <td>Tarjeta</td>
+                            <td>RD$ 24,153</td>
+                            <td>RD$ 4,347</td>
+                            <td><strong>RD$ 28,500</strong></td>
+                        </tr>
+                        <tr data-method="Transferencia">
+                            <td><strong>FAC-1093</strong></td>
+                            <td>#2047</td>
+                            <td>Carlos Pérez</td>
+                            <td>Showroom Santiago</td>
+                            <td>Transferencia</td>
+                            <td>RD$ 36,356</td>
+                            <td>RD$ 6,544</td>
+                            <td><strong>RD$ 42,900</strong></td>
+                        </tr>
+                        <tr data-method="Tarjeta">
+                            <td><strong>FAC-1092</strong></td>
+                            <td>#2046</td>
+                            <td>Ana Rodríguez</td>
+                            <td>Tienda Web</td>
+                            <td>Tarjeta</td>
+                            <td>RD$ 10,805</td>
+                            <td>RD$ 1,945</td>
+                            <td><strong>RD$ 12,750</strong></td>
+                        </tr>
+                        <tr data-method="Financiamiento">
+                            <td><strong>FAC-1091</strong></td>
+                            <td>#2045</td>
+                            <td>Sofía Peña</td>
+                            <td>Asesoría WhatsApp</td>
+                            <td>Financiamiento</td>
+                            <td>RD$ 68,644</td>
+                            <td>RD$ 12,356</td>
+                            <td><strong>RD$ 81,000</strong></td>
+                        </tr>
+                        <tr data-method="Transferencia">
+                            <td><strong>FAC-1090</strong></td>
+                            <td>#2044</td>
+                            <td>Marcos Almonte</td>
+                            <td>Tienda Web</td>
+                            <td>Transferencia</td>
+                            <td>RD$ 61,017</td>
+                            <td>RD$ 10,983</td>
+                            <td><strong>RD$ 72,000</strong></td>
+                        </tr>
+                        <tr data-method="Efectivo">
+                            <td><strong>FAC-1089</strong></td>
+                            <td>#2042</td>
+                            <td>Ramón Taveras</td>
+                            <td>Showroom Santiago</td>
+                            <td>Efectivo</td>
+                            <td>RD$ 49,153</td>
+                            <td>RD$ 8,847</td>
+                            <td><strong>RD$ 58,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

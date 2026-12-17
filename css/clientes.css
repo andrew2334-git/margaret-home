@@ -1,0 +1,16 @@
+@import url("./dashboard.css");
+
+/* Estilos específicos de Clientes */
+.client-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--forest-bar);
+    color: var(--bg-cream);
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+}

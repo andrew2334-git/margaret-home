@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Margaret Home and Designer: estudio de diseño de interiores, decoración para eventos y tienda de muebles en Santiago, República Dominicana.">
+  <title>Margaret Home and Designer — Diseño de Interiores y Muebles</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d731d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='28' font-weight='bold'%3EMH%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="ima/ppppp.jpg" fetchpriority="high">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--peach:#FDDCB5;--peach-dark:#f5c490;--green:#186418;--green-dark:#114a11;--green-light:#5cd45c;--black:#111;--gray:#f7f7f7;--text:#1a1a1a;--muted:#525252}
+    html{scroll-behavior:smooth}
+    body{font-family:Georgia,serif;color:var(--text);background:var(--peach)}
+    button{cursor:pointer;font-family:Arial,sans-serif}
+    img{max-width:100%}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #999;background:#fff;color:var(--text);font-size:13px;font-family:Arial,sans-serif;margin-bottom:10px;border-radius:3px}
+    input:focus,select:focus,textarea:focus{border-color:var(--green)}
+    label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#3d3d3d;display:block;margin-bottom:4px;font-family:Arial,sans-serif;font-weight:bold}
+    .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .success{display:none;padding:10px;background:#d4edda;color:var(--green-dark);font-size:13px;text-align:center;margin-top:10px;border-radius:3px;font-family:Arial,sans-serif}
+    .btn-green{padding:11px 24px;min-height:40px;background:var(--green);color:#fff;border:none;font-size:13px;border-radius:3px;transition:background-color .2s;letter-spacing:.5px;font-weight:bold}
+    .btn-green:hover{background:var(--green-dark)}
+    .btn-outline{padding:11px 24px;min-height:40px;background:transparent;color:var(--green);border:2px solid var(--green);font-size:13px;border-radius:3px;transition:background-color .2s,color .2s;font-weight:bold}
+    .btn-outline:hover{background:var(--green);color:#fff}
+    .hero-btn-outline{color:#fff;border-color:#fff;background:rgba(10,25,10,.35)}
+    .hero-btn-outline:hover{background:#fff;color:var(--black)}
+    h1,h2,h3,.section-title,.hero-title,.header-brand-name,.detail-name,.modal-title,.footer-name{font-family:'Times New Roman MT Condensed','Times New Roman Condensed','Times New Roman',serif;font-stretch:condensed}
+    .section-title{font-size:30px;color:var(--green);text-align:center;margin-bottom:6px;font-weight:700;letter-spacing:.5px}
+    .divider-green{width:50px;height:3px;background:var(--green);margin:10px auto 24px}
+    .view{display:none}.view.active{display:block}
+    .site-header{background:var(--peach);padding:18px 32px;display:flex;align-items:center;gap:20px;border-bottom:2px solid var(--peach-dark)}
+    .site-header .logo{width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--green);color:#fff}
+    .header-brand-name{font-size:28px;color:var(--green);font-weight:bold;letter-spacing:.5px}
+    .header-brand-sub{font-size:12px;color:#4a4a4a;font-family:Arial,sans-serif}
+    .header-socials{margin-left:auto;display:flex;gap:10px;align-items:center}
+    .header-socials a{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s,background-color .2s}
+    .header-socials a:hover{transform:scale(1.08);background:var(--green-dark)}
+    nav{background:var(--black);padding:0 24px;display:flex;align-items:center;min-height:54px;position:sticky;top:0;z-index:50;gap:10px}
+    .nav-links{display:flex;gap:16px;align-items:center;margin-left:auto}
+    .nav-links a{color:rgba(255,255,255,.92);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-family:Arial,sans-serif;cursor:pointer;padding:10px 4px;transition:color .2s}
+    .nav-links a:hover{color:var(--green-light)}
+    .nav-btn{padding:8px 14px;min-height:36px;border:1.5px solid var(--green-light);background:transparent;color:var(--green-light);font-size:10px;letter-spacing:2px;text-transform:uppercase;border-radius:3px;transition:background-color .2s,color .2s;font-weight:bold}
+    .nav-btn:hover{background:var(--green-light);color:var(--black)}
+    .nav-cart-btn{background:var(--green);color:#fff;border:none;padding:8px 16px;min-height:36px;font-size:12px;border-radius:3px;transition:background-color .2s;display:flex;align-items:center;gap:6px;font-weight:bold}
+    .nav-cart-btn:hover{background:var(--green-dark)}
+    .cart-badge{background:#fff;color:var(--green);font-size:11px;font-weight:bold;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .hero{position:relative;min-height:420px;display:flex;align-items:flex-end;padding:40px 32px;overflow:hidden;background:linear-gradient(160deg,#1a2a1a,#2a4a2a)}
+    .hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,10,.9),rgba(10,25,10,.35))}
+    .hero-content{position:relative;z-index:1}
+    .hero-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--green-light);font-family:Arial,sans-serif;margin-bottom:12px;font-weight:bold}
+    .hero-title{font-size:40px;color:#fff;line-height:1.08;margin-bottom:14px;font-weight:400}
+    .hero-title em{font-style:italic;color:var(--green-light)}
+    .hero-desc{font-size:14px;color:rgba(255,255,255,.92);line-height:1.8;max-width:440px;margin-bottom:22px;font-family:Arial,sans-serif}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    #tienda,#contacto,footer{content-visibility:auto;contain-intrinsic-size:auto 650px}
+    #tienda{contain-intrinsic-size:auto 1200px}
+    footer{contain-intrinsic-size:auto 180px;background:var(--black);padding:24px 32px;text-align:center}
+    .historia-header{background:var(--peach);padding:28px 32px 8px;text-align:center}
+    .historia-grid{display:grid;grid-template-columns:1fr 1fr}
+    .historia-img-box{min-height:300px;background:#e8e8e8}
+    .historia-img-box img{width:100%;height:100%;object-fit:cover;display:block}
+    .historia-body{background:var(--green);padding:32px 28px;display:flex;flex-direction:column;justify-content:center}
+    .historia-body p{font-size:14px;line-height:1.85;color:#fff;font-family:Arial,sans-serif}
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;padding-top:16px;border-top:2px solid rgba(255,255,255,.35)}
+    .stat{text-align:center}
+    .stat-n{font-size:22px;color:#fff;font-weight:bold}
+    .stat-l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-top:4px;font-family:Arial,sans-serif}
+    .servicios-section{background:var(--peach);padding:36px 32px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:20px}
+    .svc-card{background:#fff;border:2px solid var(--green);border-radius:6px;overflow:hidden;text-align:center;transition:transform .25s,box-shadow .25s;contain:layout style}
+    .svc-card:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(24,100,24,.25)}
+    .svc-card img{width:100%;height:130px;object-fit:cover;display:block;background:var(--peach)}
+    .svc-body{padding:14px}
+    .svc-name{font-size:14px;color:var(--green-dark);font-weight:bold;font-family:Arial,sans-serif;margin-bottom:5px}
+    .svc-desc{font-size:12px;color:var(--muted);line-height:1.45;font-family:Arial,sans-serif}
+    .tienda-section{background:var(--gray);padding:36px 32px}
+    .tienda-intro{text-align:center;color:#4a4a4a;font-size:13px;margin-bottom:20px;font-family:Arial,sans-serif}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+    .filter-btn{padding:8px 16px;min-height:36px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-size:11px;letter-spacing:1px;text-transform:uppercase;border-radius:20px;transition:background-color .2s,color .2s;font-weight:bold}
+    .filter-btn.active,.filter-btn:hover{background:var(--green);color:#fff}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px}
+    .prod-card{background:#fff;border:1.5px solid #ddd;border-radius:6px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;contain:layout style}
+    .prod-card:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 6px 20px rgba(24,100,24,.15)}
+    .prod-img{height:185px;display:flex;align-items:center;justify-content:center;background:#fff;position:relative;cursor:pointer;overflow:hidden}
+    .prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+    .prod-card:hover .prod-img img{transform:scale(1.04)}
+    .prod-badge{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-size:10px;padding:3px 9px;border-radius:10px;font-family:Arial,sans-serif;font-weight:bold}
+    .prod-info{padding:12px}
+    .prod-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:3px;font-family:Arial,sans-serif;font-weight:bold}
+    .prod-name{font-size:14px;margin-bottom:4px;font-family:Arial,sans-serif;font-weight:bold}
+    .prod-short{font-size:12px;color:#525252;line-height:1.4;margin-bottom:10px;font-family:Arial,sans-serif;min-height:34px}
+    .prod-footer{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid #eee;gap:6px}
+    .prod-price{font-size:14px;color:var(--green);font-weight:bold;font-family:Arial,sans-serif}
+    .prod-old{font-size:11px;color:#595959;text-decoration:line-through;display:block}
+    .prod-actions{display:flex;gap:6px}
+    .btn-ver{padding:7px 12px;min-height:34px;background:transparent;border:1.5px solid var(--green);color:var(--green);font-size:10px;letter-spacing:1px;border-radius:15px;transition:background-color .2s,color .2s;font-weight:bold}
+    .btn-ver:hover{background:var(--green);color:#fff}
+    .btn-carrito{padding:7px 12px;min-height:34px;background:var(--green);color:#fff;border:none;font-size:11px;border-radius:15px;transition:background-color .2s;font-weight:bold}
+    .btn-carrito:hover{background:var(--green-dark)}
+    .sell-wrap{margin-top:36px;padding-top:32px;border-top:2px solid #ddd}
+    .sell-card{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:#fff;border:2px solid var(--green);border-radius:8px;padding:24px;margin-top:20px}
+    .sell-subtitle{color:var(--green);font-size:18px;margin-bottom:10px}
+    .sell-copy{font-size:13px;color:#4a4a4a;line-height:1.7;font-family:Arial,sans-serif}
+    .sell-benefits{list-style:none;margin-top:12px}
+    .sell-benefits li{font-size:12px;color:#3d3d3d;margin-bottom:7px;padding-left:18px;position:relative;font-family:Arial,sans-serif;line-height:1.5}
+    .sell-benefits li::before{content:'•';position:absolute;left:0;color:var(--green);font-size:13px;font-weight:bold}
+    .contacto-grid{display:grid;grid-template-columns:1fr 1fr}
+    .contacto-info{background:var(--green);padding:36px 28px}
+    .c-item{display:flex;gap:12px;margin-bottom:18px;align-items:flex-start}
+    .c-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .c-item-body .c-label{color:#fff;font-size:10px;margin-bottom:2px;letter-spacing:1px;text-transform:uppercase;display:block;font-family:Arial,sans-serif;font-weight:bold}
+    .c-item-body p{font-size:13px;color:#fff;line-height:1.5;font-family:Arial,sans-serif}
+    .contacto-form-wrap{background:var(--peach);padding:36px 28px}
+    .footer-name{font-size:20px;color:var(--green-light);margin-bottom:4px}
+    .footer-loc{font-size:11px;color:rgba(255,255,255,.78);font-family:Arial,sans-serif;letter-spacing:2px}
+    .footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0}
+    .footer-links a{font-size:12px;color:rgba(255,255,255,.82);text-decoration:none;font-family:Arial,sans-serif;cursor:pointer;letter-spacing:1px;padding:6px 4px;transition:color .2s}
+    .footer-links a:hover{color:var(--green-light)}
+    .footer-copy{font-size:11px;color:rgba(255,255,255,.72);font-family:Arial,sans-serif;margin-top:8px}
+    @media (max-width:820px){.site-header{padding:14px 18px;flex-wrap:wrap}.header-brand-name{font-size:20px}.nav-links{gap:10px}.nav-links a{display:none}.historia-grid,.contacto-grid,.sell-card{grid-template-columns:1fr}.hero-title{font-size:30px}.tienda-section,.servicios-section{padding:28px 18px}}
+    @media (max-width:540px){.form-row-2{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="css/modals.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/modals.css"></noscript>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<!--  VISTA PRINCIPAL  -->
+<div class="view active" id="mainView">
+
+  <header class="site-header">
+    <div class="logo" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="52" height="44" rx="8" stroke="currentColor" stroke-width="3"/>
+        <text x="32" y="40" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="24" font-weight="bold">MH</text>
+      </svg>
+    </div>
+    <div>
+      <div class="header-brand-name">Margaret Home and Designer</div>
+      <div class="header-brand-sub">Diseño de Interiores · Decoración · Muebles</div>
+    </div>
+    <div class="header-socials">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Margaret Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Margaret Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X de Margaret Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <div class="nav-links">
+      <a href="#historia" onclick="scroll2('historia');return false">Historia</a>
+      <a href="#servicios" onclick="scroll2('servicios');return false">Servicios</a>
+      <a href="#tienda" onclick="scroll2('tienda');return false">Tienda</a>
+      <a href="#contacto" onclick="scroll2('contacto');return false">Contacto</a>
+      <span id="navAuthContainer">
+        <button type="button" class="nav-btn" onclick="openM('authModal')">Acceder</button>
+      </span>
+      <button type="button" class="nav-cart-btn" onclick="openCart()">Carrito <span class="cart-badge">0</span></button>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+    <!-- Hero -->
+    <section class="hero" id="welcome">
+      <img class="hero-bg" src="ima/ppppp.jpg" alt="Sala contemporánea diseñada por Margaret Home" width="638" height="480" fetchpriority="high">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Estudio de Diseño Interior</div>
+        <h1 class="hero-title">Espacios que<br><em>cuentan historias</em></h1>
+        <p class="hero-desc">Transformamos interiores en experiencias únicas. Cada detalle diseñado para inspirar la vida que mereces.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn-green" onclick="scroll2('servicios')">Ver Servicios</button>
+          <button type="button" class="btn-outline hero-btn-outline" onclick="openM('cotizacionModal')">Solicitar Cotización</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historia -->
+    <section id="historia">
+      <div class="historia-header">
+        <h2 class="section-title">Historia</h2>
+        <div class="divider-green"></div>
+      </div>
+      <div class="historia-grid">
+        <div class="historia-img-box">
+          <img src="ima/imagen%20index.jpg" alt="Proyecto de sala y cocina Margaret Home" width="467" height="428" loading="lazy" decoding="async">
+        </div>
+        <div class="historia-body">
+          <p><strong>En MARGARET HOME and DESIGNER, creemos que el diseño no es solo cómo se ve un espacio, sino cómo se vive.</strong></p>
+          <br>
+          <p>Nacimos con la idea de crear interiores que inspiren, conecten y cuenten historias. Espacios donde cada detalle tenga sentido, donde la estética se combine con la funcionalidad, y donde las personas se sientan realmente en casa —ya sea en una sala de estar, una oficina o un local comercial.</p>
+          <br>
+          <p>Trabajamos de cerca con cada cliente para transformar su visión en un entorno que refleje su estilo, necesidades y personalidad. Porque no diseñamos para nosotros: diseñamos para quienes lo van a habitar.</p>
+          <br>
+          <p>Somos un estudio creativo con mirada contemporánea, obsesionados con los acabados, los materiales y la armonía visual. Amamos lo que hacemos, y se nota en cada proyecto.</p>
+          <div class="stats-row">
+            <div class="stat"><div class="stat-n">150+</div><div class="stat-l">Proyectos</div></div>
+            <div class="stat"><div class="stat-n">8+</div><div class="stat-l">Años</div></div>
+            <div class="stat"><div class="stat-n">98%</div><div class="stat-l">Satisfacción</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="servicios-section">
+      <h2 class="section-title">Servicios</h2>
+      <div class="divider-green"></div>
+      <div class="services-grid">
+        <div class="svc-card"><img src="ima/imagen%20index.jpg" alt="Decoración de Interiores" width="467" height="428" loading="lazy" decoding="async"><div class="svc-body"><div class="svc-name">Decoración de Interiores</div><p class="svc-desc">Transformamos cada rincón en un espacio funcional y armonioso con personalidad propia.</p></div></div>
+        <div class="svc-card"><img src="ima/jaron.jpg" alt="Decoración para Fiestas" width="453" height="441" loading="lazy" decoding="async"><div class="svc-body"><div class="svc-name">Decoración para Fiestas</div><p class="svc-desc">Ambientes mágicos para celebraciones únicas e inolvidables.</p></div></div>
+        <div class="svc-card"><img src="ima/ppppp.jpg" alt="Venta de Muebles" width="638" height="480" loading="lazy" decoding="async"><div class="svc-body"><div class="svc-name">Venta de Muebles</div><p class="svc-desc">Colección curada de piezas contemporáneas y clásicas. <a href="#tienda" onclick="scroll2('tienda');return false" style="color:var(--green);font-weight:bold">Ver productos</a></p></div></div>
+        <div class="svc-card"><img src="ima/mesaa.jpg" alt="Decoración para Bodas" width="480" height="640" loading="lazy" decoding="async"><div class="svc-body"><div class="svc-name">Decoración para Bodas</div><p class="svc-desc">Tu día más especial merece el escenario perfecto, con elegancia y emoción.</p></div></div>
+        <div class="svc-card"><img src="ima/mesedora.jpg" alt="Decoración de Exteriores" width="638" height="480" loading="lazy" decoding="async"><div class="svc-body"><div class="svc-name">Decoración de Exteriores</div><p class="svc-desc">Jardines, terrazas y fachadas convertidos en extensiones de tu hogar.</p></div></div>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <button type="button" class="btn-green" onclick="openM('cotizacionModal')">Solicitar Cotización</button>
+      </div>
+    </section>
+
+    <!-- Tienda -->
+    <section id="tienda" class="tienda-section">
+      <h2 class="section-title">Tienda de Muebles</h2>
+      <div class="divider-green"></div>
+      <p class="tienda-intro">Toca <strong>VER</strong> para conocer el producto o <strong>+ Carrito</strong> para agregarlo directo al carrito</p>
+      <div class="filters">
+        <button type="button" class="filter-btn active" onclick="filterP('all',this)">Todos</button>
+        <button type="button" class="filter-btn" onclick="filterP('sala',this)">Sala</button>
+        <button type="button" class="filter-btn" onclick="filterP('comedor',this)">Comedor</button>
+        <button type="button" class="filter-btn" onclick="filterP('dormitorio',this)">Dormitorio</button>
+        <button type="button" class="filter-btn" onclick="filterP('decoracion',this)">Decoración</button>
+        <button type="button" class="filter-btn" onclick="filterP('exterior',this)">Exterior</button>
+      </div>
+      <div class="products-grid" id="catalogGrid"></div>
+
+      <!-- Vender -->
+      <div class="sell-wrap">
+        <h2 class="section-title">¿Tienes muebles para vender?</h2>
+        <div class="divider-green"></div>
+        <div class="sell-card">
+          <div>
+            <h3 class="sell-subtitle">Vende con nosotros</h3>
+            <p class="sell-copy">Margaret Home te ofrece la plataforma ideal para dar nueva vida a tus muebles. Publicamos tu anuncio y te ayudamos a encontrar el comprador perfecto.</p>
+            <ul class="sell-benefits">
+              <li>Publicación rápida y sin costo inicial</li>
+              <li>Alcance a miles de clientes potenciales</li>
+              <li>Asesoría en fotografía y descripción</li>
+              <li>Proceso seguro y transparente</li>
+              <li>Pago garantizado al vendedor</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sell-subtitle">Publicar Solicitud de Proveedor / Mueble</h3>
+            <div class="form-row-2">
+              <div><label for="sV">Nombre / Razón Social</label><input type="text" id="sV" placeholder="Nombre completo o empresa"></div>
+              <div><label for="sT">Número de Contacto</label><input type="tel" id="sT" placeholder="809-000-0000"></div>
+            </div>
+            <div class="form-row-2">
+              <div><label for="sEmail">Correo Electrónico</label><input type="email" id="sEmail" placeholder="proveedor@correo.com"></div>
+              <div><label for="sDir">Dirección</label><input type="text" id="sDir" placeholder="Calle, número, ciudad..."></div>
+            </div>
+            <label for="sN">Nombre del Mueble</label>
+            <input type="text" id="sN" placeholder="Ej: Sofá gris 3 plazas">
+            <div class="form-row-2">
+              <div><label for="sC">Categoría</label>
+                <select id="sC"><option value="">Seleccionar...</option><option>Sala</option><option>Comedor</option><option>Dormitorio</option><option>Decoración</option><option>Otro</option></select></div>
+              <div><label for="sP">Precio Estimado RD$</label><input type="number" id="sP" placeholder="0"></div>
+            </div>
+            <label for="sD">Descripción del Producto</label>
+            <textarea id="sD" rows="2" placeholder="Estado, materiales, dimensiones..."></textarea>
+            <button type="button" class="btn-green" style="width:100%;padding:11px" onclick="sellItem()">Publicar Solicitud de Proveedor</button>
+            <div class="success" id="sellOk">¡Solicitud de proveedor publicada! Te contactaremos pronto.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto-grid">
+      <div class="contacto-info">
+        <h2 class="section-title" style="color:#fff;text-align:left">Contáctanos</h2>
+        <div style="width:40px;height:3px;background:#fff;margin:10px 0 18px"></div>
+        <div class="c-item"><div class="c-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="c-item-body"><span class="c-label">Ubicación</span><p>Santiago de los Caballeros,<br>República Dominicana</p></div></div>
+        <div class="c-item"><div class="c-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="c-item-body"><span class="c-label">Teléfono</span><p>+1 (809) 000-0000</p></div></div>
+        <div class="c-item"><div class="c-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="c-item-body"><span class="c-label">Correo</span><p>info@margarethome.com</p></div></div>
+        <div class="c-item"><div class="c-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="c-item-body"><span class="c-label">Horario</span><p>Lun–Vie: 9:00 AM – 6:00 PM<br>Sáb: 10:00 AM – 3:00 PM</p></div></div>
+      </div>
+      <div class="contacto-form-wrap">
+        <h2 class="section-title" style="text-align:left">Envíanos un mensaje</h2>
+        <div class="divider-green" style="margin-left:0"></div>
+        <div class="form-row-2">
+          <div><label for="cN">Nombre</label><input type="text" id="cN" placeholder="Tu nombre"></div>
+          <div><label for="cA">Apellido</label><input type="text" id="cA" placeholder="Tu apellido"></div>
+        </div>
+        <label for="cE">Correo</label><input type="email" id="cE" placeholder="tu@correo.com">
+        <label for="cS">Asunto</label>
+        <select id="cS"><option value="">Seleccionar...</option><option>Consulta de Servicios</option><option>Compra de Muebles</option><option>Venta de Muebles</option><option>Cotización</option><option>Otro</option></select>
+        <label for="cM">Mensaje</label><textarea id="cM" rows="4" placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+        <button type="button" class="btn-green" style="width:100%;padding:11px" onclick="sendContact()">Enviar Mensaje</button>
+        <div class="success" id="contactOk">Mensaje enviado. Te responderemos pronto.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-name">Margaret Home and Designer</div>
+    <div class="footer-loc">SANTIAGO · REPÚBLICA DOMINICANA</div>
+    <div class="footer-links">
+      <a href="#historia" onclick="scroll2('historia');return false">Historia</a>
+      <a href="#servicios" onclick="scroll2('servicios');return false">Servicios</a>
+      <a href="#tienda" onclick="scroll2('tienda');return false">Tienda</a>
+      <a href="#contacto" onclick="scroll2('contacto');return false">Contacto</a>
+      <a href="#cuenta" onclick="openAccountModal();return false">Mi Cuenta</a>
+    </div>
+    <div class="footer-copy">© 2026 Margaret Home &amp; Designer — Todos los derechos reservados</div>
+  </footer>
+</div>
+
+<!-- ================= VISTA DETALLE DE PRODUCTO ================= -->
+<div class="view" id="detailView">
+  <header class="site-header">
+    <div class="logo" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="52" height="44" rx="8" stroke="currentColor" stroke-width="3"/>
+        <text x="32" y="40" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="24" font-weight="bold">MH</text>
+      </svg>
+    </div>
+    <div>
+      <div class="header-brand-name">Margaret Home and Designer</div>
+      <div class="header-brand-sub">Diseño de Interiores · Decoración · Muebles</div>
+    </div>
+    <div class="header-socials">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Margaret Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Margaret Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X de Margaret Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </a>
+    </div>
+  </header>
+  <nav aria-label="Navegación de detalle de producto">
+    <button type="button" class="nav-back" onclick="goBack()">← Volver a la tienda</button>
+    <div class="nav-links">
+      <span id="navAuthContainerDetail">
+        <button type="button" class="nav-btn" onclick="openM('authModal')">Acceder</button>
+      </span>
+      <button type="button" class="nav-cart-btn" onclick="openCart()">Carrito <span class="cart-badge">0</span></button>
+    </div>
+  </nav>
+  <div class="detail-section">
+    <div class="detail-grid" id="detailGrid"></div>
+    <div class="detail-tabs">
+      <div class="tab-nav">
+        <button type="button" class="tab-nav-btn active" onclick="switchTab('Desc',this)">Descripción</button>
+        <button type="button" class="tab-nav-btn" onclick="switchTab('Specs',this)">Especificaciones</button>
+        <button type="button" class="tab-nav-btn" onclick="switchTab('Reviews',this)">Reseñas</button>
+      </div>
+      <div class="tab-content active" id="tabDesc"></div>
+      <div class="tab-content" id="tabSpecs"></div>
+      <div class="tab-content" id="tabReviews"></div>
+    </div>
+    <div class="related-wrap">
+      <h2>También te puede interesar</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL CARRITO ================= -->
+<div class="modal-wrap" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeCart()" aria-label="Cerrar carrito">✕</button>
+    <div class="modal-title" id="cartModalTitle">Mi Carrito</div>
+    <div class="modal-sub">Revisa tus productos</div>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+    <div class="cart-actions" id="cartActions">
+      <button type="button" class="btn-clear" onclick="clearCart()">Vaciar</button>
+      <button type="button" class="btn-green" onclick="goCheckout()">Finalizar compra</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL FINALIZAR COMPRA ================= -->
+<div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeM('checkoutModal')" aria-label="Cerrar finalizar compra">✕</button>
+    <div class="modal-title" id="checkoutModalTitle">Finalizar compra</div>
+    <div class="modal-sub">Total a pagar: <strong id="checkoutTotal" style="color:var(--green)"></strong></div>
+    <label for="oN">Nombre completo</label><input type="text" id="oN" placeholder="Tu nombre">
+    <label for="oT">Teléfono</label><input type="tel" id="oT" placeholder="809-000-0000">
+    <label for="oD">Dirección de entrega</label><textarea id="oD" rows="2" placeholder="Calle, sector, ciudad..."></textarea>
+    <label for="oP">Método de pago</label>
+    <select id="oP"><option value="">Seleccionar...</option><option>Transferencia bancaria</option><option>Tarjeta de crédito/débito</option><option>Pago contra entrega</option></select>
+    <button type="button" class="btn-green" style="width:100%;padding:12px;margin-top:4px" onclick="confirmOrder()">Confirmar pedido</button>
+    <div class="success" id="orderOk">¡Pedido recibido! Te contactaremos para coordinar la entrega.</div>
+  </div>
+</div>
+
+<!-- ================= MODAL ACCESO / REGISTRO ================= -->
+<div class="modal-wrap" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeM('authModal')" aria-label="Cerrar acceso">✕</button>
+    <div class="modal-title" id="authModalTitle">Bienvenido</div>
+    <div class="modal-sub">Acceso a tu cuenta</div>
+    <div class="tabs">
+      <button type="button" class="tab active" onclick="swTab('login',this)">Iniciar Sesión</button>
+      <button type="button" class="tab" onclick="swTab('register',this)">Registrarse</button>
+    </div>
+    <div class="tp active" id="loginPanel">
+      <label for="lE">Correo Electrónico</label><input type="email" id="lE" placeholder="tu@correo.com">
+      <label for="lP">Contraseña</label><input type="password" id="lP" placeholder="••••••••">
+      <button type="button" class="btn-green" style="width:100%;padding:11px;margin-top:4px" onclick="doLogin()">Iniciar Sesión</button>
+      <div class="success" id="loginOk">Sesión iniciada exitosamente</div>
+    </div>
+    <div class="tp" id="registerPanel">
+      <div class="form-row-2">
+        <div><label for="rN">Nombre</label><input type="text" id="rN" placeholder="María"></div>
+        <div><label for="rA">Apellido</label><input type="text" id="rA" placeholder="García"></div>
+      </div>
+      <label for="rDir">Dirección (Calle y No.)</label><input type="text" id="rDir" placeholder="Ej: Calle Las Flores #15">
+      <div class="form-row-2">
+        <div><label for="rCiudad">Ciudad</label><input type="text" id="rCiudad" placeholder="Ej: Santiago"></div>
+        <div><label for="rProv">Provincia</label><input type="text" id="rProv" placeholder="Ej: Santiago"></div>
+      </div>
+      <div class="form-row-2">
+        <div><label for="rE">Correo Electrónico</label><input type="email" id="rE" placeholder="tu@correo.com"></div>
+        <div><label for="rT">Teléfono</label><input type="tel" id="rT" placeholder="809-000-0000"></div>
+      </div>
+      <label for="rP">Contraseña</label><input type="password" id="rP" placeholder="Mín. 6 caracteres">
+      <button type="button" class="btn-green" style="width:100%;padding:11px;margin-top:4px" onclick="doRegister()">Crear Cuenta</button>
+      <div class="success" id="registerOk">¡Cuenta creada exitosamente!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL COTIZACIÓN ================= -->
+<div class="modal-wrap" id="cotizacionModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeM('cotizacionModal')" aria-label="Cerrar cotización">✕</button>
+    <div class="modal-title" id="quoteModalTitle">Solicitar Cotización</div>
+    <div class="modal-sub">Cuéntanos sobre tu proyecto</div>
+    <label for="qN">Nombre Completo</label><input type="text" id="qN" placeholder="Tu nombre">
+    <label for="qS">Servicio de Interés</label>
+    <select id="qS"><option value="">Seleccionar...</option><option>Decoración de Interiores</option><option>Decoración para Fiestas</option><option>Venta de Muebles</option><option>Decoración para Bodas</option><option>Decoración de Exteriores</option></select>
+    <label for="qE">Correo Electrónico</label><input type="email" id="qE" placeholder="tu@correo.com">
+    <label for="qM">Mensaje</label><textarea id="qM" rows="3" placeholder="Describe tu proyecto..."></textarea>
+    <button type="button" class="btn-green" style="width:100%;padding:11px;margin-top:4px" onclick="doQuote()">Enviar Solicitud</button>
+    <div class="success" id="quoteOk">Cotización enviada. Te contactaremos pronto.</div>
+  </div>
+</div>
+
+<div class="notif" id="notif" role="status" aria-live="polite"></div>
+
+</body>
+</html>

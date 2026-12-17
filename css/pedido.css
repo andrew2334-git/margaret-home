@@ -1,0 +1,17 @@
+@import url("./dashboard.css");
+
+/* Estilos específicos de Pedidos */
+.order-summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 13px;
+}
+
+.order-summary-line:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--forest);
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Configuración</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="config">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html"> Resumen</a>
+                <a href="pedido.html"> Pedidos</a>
+                <a href="producto.html"> Productos</a>
+                <a href="ventas.html"> Ventas</a>
+                <a href="clientes.html"> Clientes</a>
+                <a href="envios.html"> Envíos</a>
+                <a href="reportes.html"> Reportes</a>
+                <a class="active" href="configuracion.html"> Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Configuración del Sistema</h1>
+                    <p>Datos del estudio, parámetros fiscales (ITBIS), envíos, alertas y equipo.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary" id="saveConfigBtn">Guardar Cambios</button>
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs de Estado del Sistema -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Perfil del Negocio</h3>
+                </div>
+                <h2>100%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">Datos verificados</span>
+                    <span class="kpi-sub">Santiago, RD</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>ITBIS Vigente</h3>
+                </div>
+                <h2 id="kpiCfgTax">18%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend info">Aplicado en carrito</span>
+                    <span class="kpi-sub">Moneda: RD$</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Métodos de Pago</h3>
+                </div>
+                <h2>4 de 4</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">Todos operativos</span>
+                    <span class="kpi-sub">Checkout activo</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Equipo con Acceso</h3>
+                </div>
+                <h2>4 Miembros</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">2 Admin · 2 Operadores</span>
+                    <span class="kpi-sub">Roles definidos</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="tab-nav">
+                <button class="pill-btn active" data-tab="tabNegocio">Información del Negocio</button>
+                <button class="pill-btn" data-tab="tabFiscal">Impuestos y Envíos</button>
+                <button class="pill-btn" data-tab="tabAlertas">Notificaciones</button>
+                <button class="pill-btn" data-tab="tabEquipo">Equipo y Roles</button>
+            </div>
+
+            <!-- Tab 1: Negocio -->
+            <div class="tab-panel active" id="tabNegocio">
+                <h2>Datos de Margaret Home and Designer</h2>
+                <p class="panel-subtitle">Información mostrada en facturas, correos y pie de página de la tienda.</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cfgName">Nombre Comercial</label>
+                        <input type="text" id="cfgName" data-cfg value="Margaret Home and Designer">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfgRnc">RNC / Registro Fiscal</label>
+                        <input type="text" id="cfgRnc" data-cfg value="1-31-84592-1">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfgEmail">Correo de Contacto</label>
+                        <input type="email" id="cfgEmail" data-cfg value="info@margarethome.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfgPhone">Teléfono Principal</label>
+                        <input type="tel" id="cfgPhone" data-cfg value="+1 (809) 000-0000">
+                    </div>
+                    <div class="form-group full">
+                        <label for="cfgAddress">Dirección del Showroom</label>
+                        <input type="text" id="cfgAddress" data-cfg value="Av. Juan Pablo Duarte, Santiago de los Caballeros, República Dominicana">
+                    </div>
+                    <div class="form-group full">
+                        <label for="cfgHours">Horario de Atención</label>
+                        <input type="text" id="cfgHours" data-cfg value="Lun–Vie: 9:00 AM – 6:00 PM | Sáb: 10:00 AM – 3:00 PM">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Fiscal y Envíos -->
+            <div class="tab-panel" id="tabFiscal">
+                <h2>Parámetros Fiscales y Logísticos</h2>
+                <p class="panel-subtitle">Configura impuestos, moneda y umbral de envío gratuito.</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cfgCurrency">Moneda Predeterminada</label>
+                        <select id="cfgCurrency" data-cfg>
+                            <option value="RD$" selected>Peso Dominicano (RD$)</option>
+                            <option value="USD">Dólar Estadounidense (USD)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cfgTax">Porcentaje de ITBIS (%)</label>
+                        <input type="number" id="cfgTax" data-cfg min="0" max="30" value="18">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfgFreeShip">Envío Gratis desde (RD$)</label>
+                        <input type="number" id="cfgFreeShip" data-cfg value="35000">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfgLowStock">Alerta de Stock Bajo (unidades)</label>
+                        <input type="number" id="cfgLowStock" data-cfg min="1" value="5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Alertas -->
+            <div class="tab-panel" id="tabAlertas">
+                <h2>Preferencias de Notificaciones</h2>
+                <p class="panel-subtitle">Elige qué eventos generan avisos inmediatos para tu equipo.</p>
+                <div style="margin-top:12px">
+                    <div class="toggle-row">
+                        <div>
+                            <h4>Alertas de nuevos pedidos</h4>
+                            <p>Notificar por correo y panel cuando un cliente complete una compra.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfgAlertOrders" data-cfg checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <h4>Avisos de stock bajo o agotado</h4>
+                            <p>Alertar cuando un mueble o accesorio alcance el mínimo configurado.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfgAlertStock" data-cfg checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <h4>Solicitudes de cotización y diseño</h4>
+                            <p>Notificar inmediatamente las consultas de bodas, fiestas o interiores.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfgAlertQuotes" data-cfg checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <h4>Incidencias de envío</h4>
+                            <p>Alertar si un despacho es reprogramado o presenta retraso.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfgAlertShip" data-cfg checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Equipo -->
+            <div class="tab-panel" id="tabEquipo">
+                <h2>Miembros del Equipo y Permisos</h2>
+                <p class="panel-subtitle">Control de acceso al panel administrativo de Margaret Home.</p>
+                <div class="table-wrap" style="margin-top:14px">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Margaret Peña</strong></td>
+                                <td>margaret@margarethome.com</td>
+                                <td>Propietaria / Admin</td>
+                                <td><span class="badge success">Activo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Josefina Vargas</strong></td>
+                                <td>josefina@margarethome.com</td>
+                                <td>Administradora</td>
+                                <td><span class="badge success">Activo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Luis Gómez</strong></td>
+                                <td>logistica@margarethome.com</td>
+                                <td>Coordinador de Envíos</td>
+                                <td><span class="badge info">Operador</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Carla Mejía</strong></td>
+                                <td>ventas@margarethome.com</td>
+                                <td>Asesora de Diseño</td>
+                                <td><span class="badge info">Operador</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

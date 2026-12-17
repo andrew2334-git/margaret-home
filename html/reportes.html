@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Reportes</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="reportes">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html"> Resumen</a>
+                <a href="pedido.html"> Pedidos</a>
+                <a href="producto.html">Productos</a>
+                <a href="ventas.html">Ventas</a>
+                <a href="clientes.html"> Clientes</a>
+                <a href="envios.html"> Envíos</a>
+                <a class="active" href="reportes.html"> Reportes</a>
+                <a href="configuracion.html"> Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Reportes y Analítica</h1>
+                    <p>Indicadores estratégicos, conversión de cotizaciones y exportación de datos.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" id="printReportBtn">Imprimir vista</button>
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs Estratégicos -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Crecimiento Anual (YoY)</h3>
+                </div>
+                <h2>+18.4%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">RD$ 2,640,000 acumulados</span>
+                    <span class="kpi-sub">Año 2026</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Categoría Líder</h3>
+                </div>
+                <h2>Sala (40%)</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">RD$ 194,100 este mes</span>
+                    <span class="kpi-sub">Mayor margen</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Cotizaciones Aprobadas</h3>
+                </div>
+                <h2>68.5%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">24 de 35 solicitudes</span>
+                    <span class="kpi-sub">Diseño y eventos</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Satisfacción del Cliente</h3>
+                </div>
+                <h2>98%</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">4.8 / 5.0 calificación</span>
+                    <span class="kpi-sub">Post-entrega</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Centro de Descargas CSV -->
+        <section class="panel" style="margin-bottom:22px">
+            <div class="panel-header">
+                <div>
+                    <h2>Centro de exportación de reportes</h2>
+                    <p class="panel-subtitle">Descarga reportes listos para Excel o contabilidad en formato CSV.</p>
+                </div>
+            </div>
+
+            <div class="cards-grid-2">
+                <div class="report-card">
+                    <div>
+                        <span class="badge success">Finanzas</span>
+                        <h4 style="margin-top:8px">Reporte Mensual de Ventas e ITBIS</h4>
+                        <p>Incluye pedidos, ingresos brutos, ITBIS (18%) y margen neto estimado por mes.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>Actualizado: Hoy</span>
+                        <button class="btn-primary" data-export="ventas">Descargar CSV</button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div>
+                        <span class="badge warning">Inventario</span>
+                        <h4 style="margin-top:8px">Estado de Stock y Rotación</h4>
+                        <p>Listado de SKUs, precios unitarios, existencias actuales y alertas de reposición.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>9 SKUs activos</span>
+                        <button class="btn-primary" data-export="inventario">Descargar CSV</button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div>
+                        <span class="badge info">CRM</span>
+                        <h4 style="margin-top:8px">Cartera de Clientes y Segmentación</h4>
+                        <p>Ranking de clientes VIP, frecuencia de compra y gasto acumulado por ciudad.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>1,284 clientes</span>
+                        <button class="btn-primary" data-export="clientes">Descargar CSV</button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div>
+                        <span class="badge neutral">Logística</span>
+                        <h4 style="margin-top:8px">Cumplimiento de Envíos Nacionales</h4>
+                        <p>Guías activas, tiempos de entrega por zona y estado de despachos.</p>
+                    </div>
+                    <div class="zone-meta">
+                        <span>OTD: 94.6%</span>
+                        <button class="btn-primary" data-export="envios">Descargar CSV</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mix de Ingresos: Muebles vs Servicios de Diseño -->
+        <section class="grid-2">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Ingresos por línea de negocio</h2>
+                        <p class="panel-subtitle">Muebles de tienda vs. proyectos de diseño y eventos</p>
+                    </div>
+                </div>
+                <div class="progress-list">
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Venta de Muebles y Decoración</span>
+                            <strong>66% · RD$ 320,265</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+                    </div>
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Decoración de Interiores</span>
+                            <strong>19% · RD$ 92,198</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:19%;background:#249a38"></div></div>
+                    </div>
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Decoración para Bodas y Fiestas</span>
+                            <strong>10% · RD$ 48,525</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:10%;background:#8fc75b"></div></div>
+                    </div>
+                    <div>
+                        <div class="progress-row-head">
+                            <span>Decoración de Exteriores</span>
+                            <strong>5% · RD$ 24,262</strong>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:5%;background:#c2b086"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Solicitudes recientes de cotización y proveedores</h2>
+                        <p class="panel-subtitle">Embudo comercial conectado con los formularios de la tienda</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Solicitante</th>
+                                <th>Servicio / Pieza</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cotización</td>
+                                <td>Mariela Gómez</td>
+                                <td>Decoración de Interiores</td>
+                                <td><span class="badge success">Aprobada</span></td>
+                            </tr>
+                            <tr>
+                                <td>Cotización</td>
+                                <td>Hotel Las Palmas</td>
+                                <td>Decoración de Exteriores</td>
+                                <td><span class="badge info">En revisión</span></td>
+                            </tr>
+                            <tr>
+                                <td>Proveedor</td>
+                                <td>Maderas del Cibao SRL</td>
+                                <td>Comedor Roble 8 plazas</td>
+                                <td><span class="badge warning">Por evaluar</span></td>
+                            </tr>
+                            <tr>
+                                <td>Cotización</td>
+                                <td>Camila &amp; Jorge</td>
+                                <td>Decoración para Boda</td>
+                                <td><span class="badge success">Aprobada</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>

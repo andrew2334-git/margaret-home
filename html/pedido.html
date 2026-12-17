@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Home - Pedidos</title>
+    <link rel="stylesheet" href="../css/pedido.css">
+</head>
+<body data-page="pedidos">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <h2>MARGARET</h2>
+                <p>HOME & DESIGNER</p>
+            </div>
+            <nav>
+                <a href="dashboard.html"> Resumen</a>
+                <a class="active" href="pedido.html"> Pedidos</a>
+                <a href="producto.html">Ventas Productos</a>
+                <a href="clientes.html"> Clientes</a>
+                <a href="envios.html">Envíos</a>
+                <a href="reportes.html"> Reportes</a>
+                <a href="configuracion.html"> Configuración</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h4>Tienda Online</h4>
+            <p>Consulta el catálogo público y solicitudes.</p>
+            <a class="sidebar-store-link" href="index.html">Ir a la tienda →</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+                <div>
+                    <h1>Gestión de Pedidos</h1>
+                    <p>Seguimiento, confirmación y control de entregas de clientes.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="profile">
+                    <span class="profile-avatar">MH</span>
+                    <span>Margaret Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPIs de Pedidos -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Pedidos en Listado</h3>
+                </div>
+                <h2 id="kpiOrdersTotal">8</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">248 en el mes actual</span>
+                    <span class="kpi-sub">+8.4%</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Pendientes / Preparación</h3>
+                </div>
+                <h2 id="kpiOrdersPending">3</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend warn">Requieren seguimiento</span>
+                    <span class="kpi-sub">Prioridad alta</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Pedidos Entregados</h3>
+                </div>
+                <h2 id="kpiOrdersDelivered">3</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend" id="kpiOrdersRate">38% tasa de entrega</span>
+                    <span class="kpi-sub">Meta: 90%</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Ticket Promedio</h3>
+                </div>
+                <h2 id="kpiOrdersAvg">RD$ 43,106</h2>
+                <div class="kpi-meta">
+                    <span class="kpi-trend">+4.2% vs. mes anterior</span>
+                    <span class="kpi-sub">Incluye ITBIS</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel orders">
+            <div class="panel-header">
+                <div>
+                    <h2>Listado de pedidos realizados</h2>
+                    <p class="panel-subtitle">Filtra por estado, busca por cliente o actualiza el progreso del pedido.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="search-box" id="orderSearch" placeholder="Buscar por #pedido, cliente o producto...">
+                <div class="filter-pills">
+                    <button class="pill-btn active" data-status-filter="all">Todos</button>
+                    <button class="pill-btn" data-status-filter="Pendiente">Pendiente</button>
+                    <button class="pill-btn" data-status-filter="En preparación">En preparación</button>
+                    <button class="pill-btn" data-status-filter="Enviado">Enviado</button>
+                    <button class="pill-btn" data-status-filter="Entregado">Entregado</button>
+                    <button class="pill-btn" data-status-filter="Cancelado">Cancelado</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Producto(s)</th>
+                            <th>Fecha</th>
+                            <th>Pago</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <tr data-id="#2048" data-client="Laura Méndez" data-items="Sofá Nórdico (x1)" data-city="Santiago" data-payment="Tarjeta" data-total="28500" data-status="Enviado">
+                            <td><strong>#2048</strong></td>
+                            <td>Laura Méndez</td>
+                            <td>Sofá Nórdico (x1)</td>
+                            <td>28 Nov 2026</td>
+                            <td>Tarjeta</td>
+                            <td><strong>RD$ 28,500</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option selected>Enviado</option>
+                                    <option>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2047" data-client="Carlos Pérez" data-items="Comedor Verona (x1)" data-city="Santo Domingo" data-payment="Transferencia" data-total="42900" data-status="Pendiente">
+                            <td><strong>#2047</strong></td>
+                            <td>Carlos Pérez</td>
+                            <td>Comedor Verona (x1)</td>
+                            <td>28 Nov 2026</td>
+                            <td>Transferencia</td>
+                            <td><strong>RD$ 42,900</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option selected>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option>Enviado</option>
+                                    <option>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2046" data-client="Ana Rodríguez" data-items="Butaca Olivia (x1)" data-city="Punta Cana" data-payment="Tarjeta" data-total="12750" data-status="Entregado">
+                            <td><strong>#2046</strong></td>
+                            <td>Ana Rodríguez</td>
+                            <td>Butaca Olivia (x1)</td>
+                            <td>27 Nov 2026</td>
+                            <td>Tarjeta</td>
+                            <td><strong>RD$ 12,750</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option>Enviado</option>
+                                    <option selected>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2045" data-client="Sofía Peña" data-items="Cama Venecia King (x1)" data-city="Santiago" data-payment="Financiamiento" data-total="81000" data-status="Entregado">
+                            <td><strong>#2045</strong></td>
+                            <td>Sofía Peña</td>
+                            <td>Cama Venecia King (x1)</td>
+                            <td>26 Nov 2026</td>
+                            <td>Financiamiento</td>
+                            <td><strong>RD$ 81,000</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option>Enviado</option>
+                                    <option selected>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2044" data-client="Marcos Almonte" data-items="Sofá Milano Premium (x1)" data-city="La Vega" data-payment="Transferencia" data-total="72000" data-status="En preparación">
+                            <td><strong>#2044</strong></td>
+                            <td>Marcos Almonte</td>
+                            <td>Sofá Milano Premium (x1)</td>
+                            <td>25 Nov 2026</td>
+                            <td>Transferencia</td>
+                            <td><strong>RD$ 72,000</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Pendiente</option>
+                                    <option selected>En preparación</option>
+                                    <option>Enviado</option>
+                                    <option>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2043" data-client="Valentina Cruz" data-items="Espejo Art Deco + Jarrones" data-city="Santo Domingo" data-payment="Tarjeta" data-total="37300" data-status="Enviado">
+                            <td><strong>#2043</strong></td>
+                            <td>Valentina Cruz</td>
+                            <td>Espejo Art Deco + Jarrones</td>
+                            <td>24 Nov 2026</td>
+                            <td>Tarjeta</td>
+                            <td><strong>RD$ 37,300</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option selected>Enviado</option>
+                                    <option>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2042" data-client="Ramón Taveras" data-items="Mesa Oslo Extensible (x1)" data-city="Puerto Plata" data-payment="Efectivo" data-total="58000" data-status="Pendiente">
+                            <td><strong>#2042</strong></td>
+                            <td>Ramón Taveras</td>
+                            <td>Mesa Oslo Extensible (x1)</td>
+                            <td>23 Nov 2026</td>
+                            <td>Efectivo</td>
+                            <td><strong>RD$ 58,000</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option selected>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option>Enviado</option>
+                                    <option>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr data-id="#2041" data-client="Elena Santana" data-items="Lámpara Colgante Arco (x1)" data-city="Santiago" data-payment="Tarjeta" data-total="12400" data-status="Entregado">
+                            <td><strong>#2041</strong></td>
+                            <td>Elena Santana</td>
+                            <td>Lámpara Colgante Arco (x1)</td>
+                            <td>22 Nov 2026</td>
+                            <td>Tarjeta</td>
+                            <td><strong>RD$ 12,400</strong></td>
+                            <td>
+                                <select class="status-select">
+                                    <option>Pendiente</option>
+                                    <option>En preparación</option>
+                                    <option>Enviado</option>
+                                    <option selected>Entregado</option>
+                                    <option>Cancelado</option>
+                                </select>
+                            </td>
+                            <td><button class="btn-sm" data-view-order>Ver detalle</button></td>
+                        </tr>
+                        <tr id="ordersEmpty" style="display:none">
+                            <td colspan="8" class="empty-row">No se encontraron pedidos con los filtros actuales.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Modal Detalle del Pedido -->
+<div class="modal-backdrop" id="orderDetailModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalOrderTitle">Detalle del Pedido</h3>
+            <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <div id="modalOrderBody"></div>
+        <div class="modal-footer">
+            <button class="btn-primary" data-close-modal>Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script src="../JS/dashboard.js"></script>
+</body>
+</html>
